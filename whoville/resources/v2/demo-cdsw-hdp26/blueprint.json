@@ -1,0 +1,247 @@
+{
+  "Blueprints": {
+    "blueprint_name": "HDP2.6 with CDSW1.5",
+    "stack_name": "HDP",
+    "stack_version": "2.6"
+  },
+  "settings": [
+    {
+      "recovery_settings": []
+    },
+    {
+      "service_settings": [
+        {
+          "name": "HIVE",
+          "credential_store_enabled": "false"
+        }
+      ]
+    },
+    {
+      "component_settings": []
+    }
+  ],
+  "configurations": [
+    {
+      "core-site": {
+        "fs.trash.interval": "4320"
+      }
+    },
+    {
+      "hdfs-site": {
+        "dfs.namenode.safemode.threshold-pct": "0.99"
+      }
+    },
+    {
+      "hive-site": {
+        "hive.exec.compress.output": "true",
+        "hive.merge.mapfiles": "true",
+        "hive.server2.tez.initialize.default.sessions": "true",
+        "hive.server2.transport.mode": "http"
+      }
+    },
+    {
+      "mapred-site": {
+        "mapreduce.job.reduce.slowstart.completedmaps": "0.7",
+        "mapreduce.map.output.compress": "true",
+        "mapreduce.output.fileoutputformat.compress": "true"
+      }
+    },
+    {
+      "yarn-site": {
+        "yarn.acl.enable": "true"
+      }
+    },
+    {
+      "kafka-broker": {
+        "properties_attributes": {},
+        "properties": {
+          "default.replication.factor": "2",
+          "offsets.topic.replication.factor": "2"
+        }
+      }
+    },
+    {
+      "nifi-ambari-config": {
+        "nifi.sensitive.props.key": "{{{ general.password }}}",
+        "nifi.security.encrypt.configuration.password": "{{{ general.password }}}",
+        "nifi.max_mem": "4g"
+      }
+    },
+    {
+      "nifi-properties": {
+        "nifi.sensitive.props.key": "{{{ general.password }}}",
+        "nifi.security.user.login.identity.provider": ""
+      }
+    },
+    {
+      "nifi-registry-ambari-config": {
+        "nifi.registry.security.encrypt.configuration.password": "{{{ general.password }}}"
+      }
+    },
+    {
+      "nifi-registry-properties": {
+        "nifi.registry.sensitive.props.key": "{{{ general.password }}}",
+        "nifi.registry.db.password": "{{{ general.password }}}"
+      }
+    }
+  ],
+  "host_groups": [
+    {
+      "name": "master",
+      "configurations": [],
+      "components": [
+        {
+          "name": "APP_TIMELINE_SERVER"
+        },
+        {
+          "name": "HCAT"
+        },
+        {
+          "name": "HDFS_CLIENT"
+        },
+        {
+          "name": "HISTORYSERVER"
+        },
+        {
+          "name": "HIVE_CLIENT"
+        },
+        {
+          "name": "HIVE_METASTORE"
+        },
+        {
+          "name": "HIVE_SERVER"
+        },
+        {
+          "name": "JOURNALNODE"
+        },
+        {
+          "name": "MAPREDUCE2_CLIENT"
+        },
+        {
+          "name": "METRICS_COLLECTOR"
+        },
+        {
+          "name": "METRICS_MONITOR"
+        },
+        {
+          "name": "METRICS_GRAFANA"
+        },
+        {
+          "name": "NAMENODE"
+        },
+        {
+          "name": "RESOURCEMANAGER"
+        },
+        {
+          "name": "SECONDARY_NAMENODE"
+        },
+        {
+          "name": "LIVY2_SERVER"
+        },
+        {
+          "name": "SPARK2_CLIENT"
+        },
+        {
+          "name": "SPARK2_JOBHISTORYSERVER"
+        },
+        {
+          "name": "TEZ_CLIENT"
+        },
+        {
+          "name": "WEBHCAT_SERVER"
+        },
+        {
+          "name": "YARN_CLIENT"
+        },
+        {
+          "name": "ZEPPELIN_MASTER"
+        },
+        {
+          "name": "ZOOKEEPER_CLIENT"
+        },
+        {
+          "name": "ZOOKEEPER_SERVER"
+        },
+        {
+          "name": "DATANODE"
+        },
+        {
+          "name": "SOLR_SERVER"
+        },
+        {
+          "name": "NIFI_REGISTRY_MASTER"
+        }
+      ],
+      "cardinality": "1"
+    },
+    {
+      "name": "cdswmaster",
+      "configurations": [
+        
+      ],
+      "components": [
+        {
+          "name": "SPARK2_CLIENT"
+        },
+        {
+          "name": "ZOOKEEPER_CLIENT"
+        },
+        {
+          "name": "YARN_CLIENT"
+        },
+        {
+          "name": "HDFS_CLIENT"
+        },
+        {
+          "name": "MAPREDUCE2_CLIENT"
+        },
+        {
+          "name": "HIVE_CLIENT"
+        }
+      ],
+      "cardinality": "1"
+    },
+    {
+      "name": "worker",
+      "cardinality": "1+",
+      "components": [
+        {
+          "name": "SPARK2_CLIENT"
+        },
+        {
+          "name": "ZOOKEEPER_CLIENT"
+        },
+        {
+          "name": "YARN_CLIENT"
+        },
+        {
+          "name": "HDFS_CLIENT"
+        },
+        {
+          "name": "MAPREDUCE2_CLIENT"
+        },
+        {
+          "name": "HIVE_CLIENT"
+        },
+        {
+          "name": "NODEMANAGER"
+        },
+        {
+          "name": "DATANODE"
+        },
+        {
+          "name": "KAFKA_BROKER"
+        },
+        {
+          "name": "NIFI_MASTER"
+        },
+        {
+          "name": "ZOOKEEPER_SERVER"
+        },
+        {
+          "name": "METRICS_MONITOR"
+        }
+      ]
+    }
+  ]
+}
